@@ -499,7 +499,7 @@ textarea:focus {
 
 .reviews-section {
     padding: 80px 0;
-    background: #fffaf5;
+    background: #fff8f5;
 }
 
 .reviews-heading {
@@ -511,11 +511,11 @@ textarea:focus {
     font-size: 32px;
     font-weight: 700;
     margin: 12px 0;
-    color: #292421;
+    color: #75452F;
 }
 
 .reviews-heading p {
-    color: #777;
+    color: #827568;
     font-size: 15px;
 }
 
@@ -548,7 +548,7 @@ textarea:focus {
 }
 
 .review-text {
-    color: #555;
+    color: #514338;
     font-size: 15px;
     line-height: 1.9;
     min-height: 58px;
