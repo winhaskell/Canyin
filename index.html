@@ -1548,7 +1548,7 @@
                         <span class="text-primary">¥<span id="cartModalTotal">0</span></span>
                     </div>
                     <button id="cartModalCheckout" class="w-full bg-primary text-white py-4 rounded-lg font-bold text-lg hover:bg-opacity-90 transition">
-                        <i class="fas fa-check-circle mr-2"></i>查看订单
+                        <i class="fas fa-check-circle mr-2"></i>去扫码点餐
                     </button>
                 </div>
             </div>
@@ -1677,7 +1677,34 @@ document.addEventListener('dragstart', function(event) {
 
 
 
+<script>
+  // 优先拦截“查看订单”按钮，阻止弹出“点餐是空的”提示，直接跳转到点餐码
+  document.getElementById('cartModalCheckout')?.addEventListener('click', function(e) {
+    // 1. 彻底阻止 main.js 弹出“我的点餐是空的”或订单确认弹窗
+    e.preventDefault();
+    e.stopImmediatePropagation();
 
+    // 2. 关闭当前的订单明细弹窗
+    const cartModal = document.getElementById('cartModal');
+    if (cartModal) {
+      cartModal.classList.add('hidden');
+      cartModal.classList.remove('flex');
+    }
+
+    // 3. 平滑滚动到点餐码正中央，并亮起边框引导扫码
+    const qrSection = document.getElementById('order-qr-code');
+    if (qrSection) {
+      qrSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      qrSection.style.transition = 'box-shadow 0.3s ease';
+      qrSection.style.boxShadow = '0 0 0 6px rgba(239, 68, 68, 0.5)';
+      setTimeout(() => { qrSection.style.boxShadow = 'none'; }, 2000);
+    }
+  }, true); // 注意这里的 true 非常关键，确保比 main.js 更早执行！
+</script>
+
+
+
+                
                 
 
                 
