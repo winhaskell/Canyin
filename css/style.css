@@ -607,3 +607,32 @@ textarea:focus {
         min-height: auto;
     }
 }
+
+
+
+/* ==================================
+   绝摆炒饭哥 - 点餐二维码优化
+================================== */
+
+/* 二维码白色卡片 */
+
+.jbg-qr-card {
+    width: 240px;
+    height: 240px;
+    padding: 5px;
+    background: #fff;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* 二维码图片 */
+
+.jbg-qr-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
