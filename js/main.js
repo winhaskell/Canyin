@@ -103,10 +103,11 @@ function createMenuCard(item) {
                 <p class="menu-card-description">${item.description}</p>
                 <div class="menu-card-footer">
                     <span class="menu-card-price">¥${item.price}</span>
-                    <button class="add-to-cart-btn" data-id="${item.id}">
-                        <i class="fas fa-plus"></i>
-                        <span>加入我的点餐</span>
-                    </button>
+
+
+
+
+                 
                 </div>
             </div>
         </div>
